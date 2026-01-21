@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Task Detail | To-Do List App{% endblock %}
+
+{% block content %}
+
+{% if task %}
+    <h1>📌 Task Details</h1>
+
+    <div class="card" style="border-left: 6px solid #667eea; padding: 30px;">
+        <div style="margin-bottom: 30px;">
+            <h2>{{ task.title }}</h2>
+            
+            <div style="margin-top: 15px; display: flex; gap: 15px; flex-wrap: wrap;">
+                <div>
+                    <strong>Status:</strong><br>
+                    <span class="badge status-{{ task.status|lower|replace(' ', '-') }}">
+                        {{ task.status }}
+                    </span>
+                </div>
+                
+                <div>
+                    <strong>Priority:</strong><br>
+                    <span class="badge priority-{{ task.priority|lower }}">
+                        {{ task.priority }}
+                    </span>
+                </div>
+
+                <div>
+                    <strong>Task ID:</strong><br>
+                    <span style="font-family: monospace; color: #666;">#{{ task.id }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
+            <h3>Additional Information:</h3>
+            <ul style="margin: 15px 0 0 20px;">
+                {% if task.status == 'Completed' %}
+                    <li>✅ This task has been completed</li>
+                {% elif task.status == 'In Progress' %}
+                    <li>⏳ You are currently working on this task</li>
+                {% else %}
+                    <li>⭕ This task is waiting to be started</li>
+                {% endif %}
+
+                {% if task.priority == 'High' %}
+                    <li>🔴 This is a high priority task - should be done soon!</li>
+                {% elif task.priority == 'Medium' %}
+                    <li>🟡 This is a medium priority task</li>
+                {% else %}
+                    <li>🟢 This is a low priority task - can be done later</li>
+                {% endif %}
+            </ul>
+        </div>
+
+        <div style="padding-top: 20px; border-top: 1px solid #ddd;">
+            <h3>Actions:</h3>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">Back to All Tasks</a>
+                <a href="{{ url_for('add_task') }}" class="btn btn-secondary">Add New Task</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Box -->
+    <div class="info-box" style="margin-top: 30px;">
+        <h3>Task Summary:</h3>
+        <p>
+            <strong>{{ task.title }}</strong> is a <strong>{{ task.priority|lower }}</strong> priority task 
+            that is currently <strong>{{ task.status|lower }}</strong>. 
+            Keep track of your progress and update the status as needed!
+        </p>
+    </div>
+
+{% else %}
+    <h1>❌ Task Not Found</h1>
+    
+    <div style="padding: 40px; text-align: center;">
+        <p style="color: #666; font-size: 18px; margin-bottom: 20px;">
+            Sorry, task #{{ task_id }} doesn't exist.
+        </p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Back to All Tasks</a>
+    </div>
+
+{% endif %}
+
+{% endblock %}

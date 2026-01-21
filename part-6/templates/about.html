@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}About | To-Do List App{% endblock %}
+
+{% block content %}
+
+<h1>ℹ️ About This App</h1>
+
+<div class="card" style="border-left: 6px solid #667eea; padding: 30px; margin-bottom: 20px;">
+    <h2>Personal To-Do List Application</h2>
+    
+    <p style="color: #666; line-height: 1.8; margin: 20px 0;">
+        This is a simple yet effective task management application built with Flask. 
+        It allows you to create, organize, and track your tasks with different priority levels and statuses.
+    </p>
+
+    <h3 style="margin-top: 30px;">Features</h3>
+    <ul style="margin: 15px 0 0 20px; color: #666; line-height: 1.8;">
+        <li>✅ <strong>Create Tasks</strong> - Add new tasks with a title and priority level</li>
+        <li>📋 <strong>View All Tasks</strong> - See all your tasks in one place</li>
+        <li>📌 <strong>Task Details</strong> - Click on any task to see full information</li>
+        <li>🔍 <strong>Filter by Priority</strong> - Find tasks by their priority level</li>
+        <li>🏷️ <strong>Status Tracking</strong> - Track task status (Pending, In Progress, Completed)</li>
+        <li>⚡ <strong>Priority Levels</strong> - Organize tasks as High, Medium, or Low priority</li>
+    </ul>
+</div>
+
+<div class="info-box">
+    <h3>Current Statistics</h3>
+    <p><strong>Total Tasks:</strong> {{ total_tasks }} task{{ 's' if total_tasks != 1 else '' }}</p>
+</div>
+
+<div class="card" style="border-left: 6px solid #667eea; padding: 30px; margin-bottom: 20px;">
+    <h3>Technology Stack</h3>
+    <p style="color: #666; line-height: 1.8; margin: 15px 0;">
+        This application is built using:
+    </p>
+    <ul style="margin: 15px 0 0 20px; color: #666; line-height: 1.8;">
+        <li><strong>Flask</strong> - Python web framework for routing and handling requests</li>
+        <li><strong>Jinja2</strong> - Template engine for dynamic HTML rendering</li>
+        <li><strong>HTML5</strong> - Semantic markup for the user interface</li>
+        <li><strong>CSS3</strong> - Styling and responsive design</li>
+        <li><strong>Python</strong> - Backend logic and data management</li>
+    </ul>
+</div>
+
+<div class="card" style="border-left: 6px solid #667eea; padding: 30px; margin-bottom: 20px;">
+    <h3>How It Works</h3>
+    <p style="color: #666; line-height: 1.8; margin: 15px 0;">
+        <strong>1. Home Page:</strong> View all your tasks in a clean list with their status and priority.<br>
+        <strong>2. Add Task:</strong> Click "Add Task" to open a form where you can create new tasks.<br>
+        <strong>3. Task Details:</strong> Click "View Details" on any task to see full information.<br>
+        <strong>4. Filter Tasks:</strong> Use the priority filter buttons to find specific tasks.<br>
+        <strong>5. In-Memory Storage:</strong> All data is stored in memory - tasks reset when you restart the server.
+    </p>
+</div>
+
+<div class="info-box" style="background: #f0f7ff; border-left-color: #667eea;">
+    <h3>Note About Data Storage</h3>
+    <p>
+        This application stores all task data in memory (Python list). 
+        This means that if you restart the server, all tasks will be reset to the default sample data. 
+        For persistent storage, you would need to implement a database (like SQLite or PostgreSQL).
+    </p>
+</div>
+
+<div style="margin-top: 30px;">
+    <a href="{{ url_for('index') }}" class="btn btn-primary">View My Tasks</a>
+    <a href="{{ url_for('add_task') }}" class="btn btn-secondary">Add New Task</a>
+</div>
+
+{% endblock %}

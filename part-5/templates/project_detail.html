@@ -10,6 +10,8 @@
 
 {% block content %}
 {% if project %}
+
+
     <!-- Project Found -->
     <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 15px;">
@@ -30,6 +32,8 @@
     <div class="card">
         <h2>Project Details</h2>
         <p style="font-size: 18px; margin-bottom: 20px;">{{ project.description }}</p>
+  
+        <p>Skills: {{ project.skills | join(", ") }}</p>
 
         <h3 style="margin-top: 25px;">Technologies Used</h3>
         <div class="tech-tags" style="margin-top: 10px;">

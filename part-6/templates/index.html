@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Home | To-Do List App{% endblock %}
+
+{% block content %}
+
+<h1>📋 My Tasks</h1>
+
+{% if tasks %}
+    <div class="info-box">
+        <p><strong>Total Tasks:</strong> {{ tasks|length }}</p>
+    </div>
+
+    {% for task in tasks %}
+    <div class="card">
+        <div class="card-content">
+            <div>
+                <div class="card-title">{{ task.title }}</div>
+                <div>
+                    <span class="badge status-{{ task.status|lower|replace(' ', '-') }}">
+                        {{ task.status }}
+                    </span>
+                    <span class="badge priority-{{ task.priority|lower }}">
+                        Priority: {{ task.priority }}
+                    </span>
+                </div>
+            </div>
+            <a href="{{ url_for('task_detail', task_id=task.id) }}" class="btn btn-primary">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div style="margin-top: 30px;">
+        <h3>Filter by Priority:</h3>
+        <div style="margin-top: 15px;">
+            <a href="{{ url_for('filter_by_priority', priority_level='High') }}" class="btn btn-secondary">High Priority</a>
+            <a href="{{ url_for('filter_by_priority', priority_level='Medium') }}" class="btn btn-secondary">Medium Priority</a>
+            <a href="{{ url_for('filter_by_priority', priority_level='Low') }}" class="btn btn-secondary">Low Priority</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">All Tasks</a>
+        </div>
+    </div>
+
+{% else %}
+    <div class="empty-state">
+        <h3>📭 No tasks yet!</h3>
+        <p>Start by <a href="{{ url_for('add_task') }}" style="color: #667eea; text-decoration: underline;">adding a new task</a></p>
+    </div>
+{% endif %}
+
+{% if priority_filter %}
+    <div class="info-box" style="margin-top: 30px;">
+        <p>Showing only <strong>{{ priority_filter }}</strong> priority tasks. <a href="{{ url_for('index') }}" style="color: #2196F3;">View all tasks</a></p>
+    </div>
+{% endif %}
+
+{% endblock %}

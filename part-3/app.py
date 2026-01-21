@@ -14,28 +14,25 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    student_name = "Alex"
+    student_name = "Komal"
     return render_template('index.html', name=student_name)  # Pass variable to template as {{ name }}
 
 
 @app.route('/profile')
 def profile():
-    user_data = {
-        'name': 'Sarah',
-        'age': 22,
-        'course': 'Web Development',
-        'is_enrolled': True
+    user_profile = {
+        "name": "Komal Satalkar",
+        "age": 21,
+        "email": "komal@example.com",
+        "city": "Pune",
+        "is_enrolled": True
     }
-    return render_template('profile.html',  # Pass multiple variables to template
-                           name=user_data['name'],
-                           age=user_data['age'],
-                           course=user_data['course'],
-                           is_enrolled=user_data['is_enrolled'])
+    return render_template("profile.html", profile=user_profile)
 
 
 @app.route('/skills')
 def skills():
-    programming_skills = ['Python', 'HTML', 'CSS', 'JavaScript', 'Flask']
+    programming_skills = ['Python', 'Java','HTML', 'CSS', 'JavaScript', 'Flask']
     return render_template('skills.html', skills=programming_skills)  # Pass list to loop through in template
 
 
@@ -47,6 +44,16 @@ def projects():
         {'name': 'Weather App', 'status': 'Planned', 'tech': 'JavaScript'},
     ]
     return render_template('projects.html', projects=project_list)
+
+@app.route('/grades')
+def grades():
+    student_grades = {
+        "Math": "A",
+        "Science": "B+",
+        "English": "A",
+        "Computer": "A+"
+    }
+    return render_template("grades.html", grades=student_grades)
 
 
 if __name__ == '__main__':

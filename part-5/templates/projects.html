@@ -3,6 +3,11 @@
 {% block title %}Projects | {{ info.name }}{% endblock %}
 
 {% block content %}
+
+
+
+
+
 <div class="card">
     <h2>My Projects</h2>
     <p>Here are some projects I've been working on. Click on any project to see more details!</p>
@@ -57,6 +62,8 @@
         <li>Completed: {{ projects|selectattr('status', 'equalto', 'Completed')|list|length }}</li>
         <li>In Progress: {{ projects|selectattr('status', 'equalto', 'In Progress')|list|length }}</li>
         <li>Planned: {{ projects|selectattr('status', 'equalto', 'Planned')|list|length }}</li>
+
+
     </ul>
 </div>
 {% endblock %}

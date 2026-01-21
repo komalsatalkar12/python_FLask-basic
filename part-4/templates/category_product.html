@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Product | Part 4</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        .category-section {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+        .product-section {
+            background: #f0f4c3;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #fbc02d;
+        }
+        .product-info {
+            background: #f9f9f9;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin: 20px 0;
+        }
+        .price {
+            font-size: 24px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        .not-found {
+            color: #d32f2f;
+            padding: 20px;
+            background: #ffebee;
+            border-radius: 5px;
+        }
+        a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📂 Category & Product</h1>
+        
+        <div class="category-section">
+            <h2>📁 Category: <strong>{{ category|title }}</strong></h2>
+            <p>You are viewing products in the <strong>{{ category }}</strong> category.</p>
+        </div>
+
+        {% if product %}
+            <div class="product-section">
+                <h2>🛍️ Product Details</h2>
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p><strong>Product ID:</strong> {{ product.id }}</p>
+                    <p><strong>Price:</strong> <span class="price">₹{{ product.price }}</span></p>
+                    <p><strong>Category:</strong> {{ category|title }}</p>
+                </div>
+            </div>
+        {% else %}
+            <div class="not-found">
+                <h2>❌ Product Not Found</h2>
+                <p>The product you're looking for is not available in this category.</p>
+            </div>
+        {% endif %}
+
+        <div style="margin-top: 30px;">
+            <p><a href="/">← Back to Home</a></p>
+        </div>
+    </div>
+</body>
+</html>

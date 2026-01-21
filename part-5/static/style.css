@@ -19,7 +19,21 @@ body {
     line-height: 1.6;
     color: #333;
     background-color: #f8fafc;
+    font-family: Arial;
+    padding: 20px;
+    background: #f4f4f4;
 }
+
+nav a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: darkblue;
+}
+
+h1 {
+    color: #333;
+}
+
 
 /* Container */
 .container {
@@ -337,5 +351,61 @@ body {
 
     .projects-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+
+
+body {
+    font-family: Arial;
+    background-color: #f2f2f2;
+    margin: 20px;
+}
+
+nav a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: blue;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        margin: 10px;
+    }
+}
+/* Additional responsive adjustments for mobile-first design */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 10px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .hero .title {
+        font-size: 18px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 10px;
     }
 }

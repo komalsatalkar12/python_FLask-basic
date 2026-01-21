@@ -3,11 +3,30 @@
 {% block title %}Home | {{ info.name }}{% endblock %}
 
 {% block content %}
+
+
+
+
+
+
+
 <!-- Hero Section -->
 <div class="hero">
     <h1>Hello, I'm {{ info.name }}</h1>
     <p class="title">{{ info.title }}</p>
     <p class="bio">{{ info.bio }}</p>
+    <p>{{ info.about }}</p>
+    
+    <!-- Latest Blog Post -->
+    {% if post %}
+    <div style="background: #f0f4ff; padding: 15px; border-radius: 8px; margin: 20px 0; text-align: left;">
+        <h3>Latest Blog Post</h3>
+        <h4>{{ post.title }}</h4>
+        <small>{{ post.date }}</small>
+        <p>{{ post.content }}</p>
+    </div>
+    {% endif %}
+
     <div style="margin-top: 30px;">
         <a href="{{ url_for('projects') }}" class="btn btn-primary">View My Projects</a>
         <a href="{{ url_for('contact') }}" class="btn btn-secondary" style="margin-left: 10px;">Contact Me</a>
